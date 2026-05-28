@@ -1,9 +1,10 @@
 
-const random = () => Math.floor(Math.random() * 123) + 1;
+type Props ={
+    image: string
+}
 
-export const RandomFox = (): JSX.Element => {
+export const RandomFox = ({image}: Props): JSX.Element => {
 
-    const image = `https://randomfox.ca/images/${random()}.jpg`
     
     return <img width={320} height="auto" src={image} className="rounded"/>
 }
