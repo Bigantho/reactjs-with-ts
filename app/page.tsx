@@ -1,7 +1,7 @@
 'use client'
 import { useState } from "react";
 import type { MouseEventHandler } from "react"
-import { RandomFox } from "./components/RandomFox"
+import { LazyImage } from "./components/RandomFox"
 
 const random = () => Math.floor(Math.random() * 123) + 1;
 const generateId = () => Math.random().toString(36).substring(2, 9);
@@ -31,9 +31,10 @@ export default function Home() {
 
         <button onClick={addNewFox} className="button">Add new fox</button>
         {
-          images.map((image) => (
-            <div key={image.id} className="p-4">
-              <RandomFox image={image.url} />
+          images.map(({id, url}) => (
+            <div key={id} className="p-4">
+              <LazyImage src={url} width={320}
+                height="auto" onClick={() => console.log("Click")} />
             </div>
           ))
         }
