@@ -33,7 +33,7 @@ export default function Home() {
         {
           images.map(({id, url}) => (
             <div key={id} className="p-4">
-              <LazyImage src={url} width={320}
+              <LazyImage src={url} width={320} 
                 height="auto" onClick={() => console.log("Click")} />
             </div>
           ))
