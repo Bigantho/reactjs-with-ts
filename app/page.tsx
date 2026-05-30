@@ -24,20 +24,39 @@ export default function Home() {
     ])
   }
 
+  const clearFoxes: MouseEventHandler<HTMLButtonElement> = (event) => {
+    event.preventDefault()
+
+    setImages([])
+  }
+
   return (
     <div >
-      <main className="flex flex-col items-center gap-4" >
-        <h1 className="text-3xl font-bold   mt-10">FOX RANDOM LOOKER</h1>
+      <main className="flex flex-col items-center gap-4  m-10" >
+        <div className="border-2 border-dashed text-center w-full">
+          <h1 className="text-3xl font-bold   mt-10">FOX RANDOM LOOKER</h1>
 
-        <button onClick={addNewFox} className="px-4 py-2 rounded-lg bg-[#5b9153] text-white font-medium hover:bg-blue-700 transition-colors ">Add new fox</button>
-        {
-          images.map(({id, url}) => (
-            <div key={id} className="p-4">
-              <LazyImage src={url} width={320} 
-                height="auto" onClick={() => console.log("Click")} />
-            </div>
-          ))
-        }
+          <div className="flex gap-4 justify-center mb-10 mt-2">
+            <button onClick={addNewFox} className="px-4 py-2 rounded-lg bg-[#5b9153] text-white font-medium hover:bg-[#7bb072] transition-colors ">Add new fox</button>
+            <button onClick={clearFoxes} className="px-4 py-2 rounded-lg bg-[#505e4a] text-white font-medium hover:bg-[#5b9153] hover:scale-101 transition-colors ">Clear foxes</button>
+          </div>
+
+          <div className="columns-5 gap-5">
+            {
+              images.map(({ id, url }) => (
+                <div key={id} className="p-4">
+                  <LazyImage
+                    src={url}
+                    width={320}
+                    height={400}
+                    onClick={() => console.log("Click")} />
+                </div>
+              ))
+            }
+          </div>
+
+        </div>
+        <label className="text-lg"> Developed by: <span className="font-bold"> Anthony Alexander Vasquez Iraheta</span></label>
       </main>
     </div>
   );
