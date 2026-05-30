@@ -26,10 +26,10 @@ export default function Home() {
 
   return (
     <div >
-      <main >
-        <h1 className="text-3xl font-bold underline">VIVA EL FMLN</h1>
+      <main className="flex flex-col items-center gap-4" >
+        <h1 className="text-3xl font-bold   mt-10">FOX RANDOM LOOKER</h1>
 
-        <button onClick={addNewFox} className="button">Add new fox</button>
+        <button onClick={addNewFox} className="px-4 py-2 rounded-lg bg-[#5b9153] text-white font-medium hover:bg-blue-700 transition-colors ">Add new fox</button>
         {
           images.map(({id, url}) => (
             <div key={id} className="p-4">
